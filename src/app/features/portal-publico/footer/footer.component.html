@@ -1,0 +1,105 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <!-- Company Info -->
+      <div class="footer-section">
+        <div class="footer-logo">
+          <lucide-icon [img]="Home" class="logo-icon"></lucide-icon>
+          <span class="logo-text">RentHub</span>
+        </div>
+        <p class="footer-description">
+          {{ 'public.footer.desc' | transloco }}
+        </p>
+        <div class="social-links">
+          <a
+            *ngFor="let social of socialLinks"
+            [href]="social.url"
+            [title]="social.name"
+            class="social-link"
+          >
+            <lucide-icon [img]="social.icon"></lucide-icon>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3 class="footer-title">{{ 'public.footer.quickLinks' | transloco }}</h3>
+        <ul class="footer-links">
+          <li>
+            <a href="/">{{ 'public.nav.home' | transloco }}</a>
+          </li>
+          <li>
+            <a href="/properties">{{ 'public.nav.properties' | transloco }}</a>
+          </li>
+          <li>
+            <a href="/about">{{ 'public.nav.about' | transloco }}</a>
+          </li>
+          <li>
+            <a href="/faq">{{ 'public.nav.faq' | transloco }}</a>
+          </li>
+          <li><a href="/blog">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-section">
+        <h3 class="footer-title">{{ 'public.footer.services' | transloco }}</h3>
+        <ul class="footer-links">
+          <li>
+            <a href="/rent">{{ 'public.footer.serviceRent' | transloco }}</a>
+          </li>
+          <li>
+            <a href="/list">{{ 'public.footer.serviceList' | transloco }}</a>
+          </li>
+          <li>
+            <a href="/services">{{ 'public.footer.serviceAdmin' | transloco }}</a>
+          </li>
+          <li>
+            <a href="/screening">{{ 'public.footer.serviceScreening' | transloco }}</a>
+          </li>
+          <li>
+            <a href="/maintenance">{{ 'public.footer.serviceMaintenance' | transloco }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-section">
+        <h3 class="footer-title">{{ 'public.footer.contact' | transloco }}</h3>
+        <ul class="footer-contact">
+          <li>
+            <lucide-icon [img]="MapPin" class="contact-icon"></lucide-icon>
+            <span>Cochabamba, Bolivia</span>
+          </li>
+          <li>
+            <lucide-icon [img]="Mail" class="contact-icon"></lucide-icon>
+            <span>info@renthub.com</span>
+          </li>
+          <li>
+            <lucide-icon [img]="Phone" class="contact-icon"></lucide-icon>
+            <span>+591 12345678</span>
+          </li>
+          <li>
+            <lucide-icon [img]="Clock" class="contact-icon"></lucide-icon>
+            <span>{{ 'public.footer.hours' | transloco }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          © {{ currentYear }} RentHub. {{ 'public.footer.rights' | transloco }}
+        </p>
+        <div class="footer-legal">
+          <a href="/privacy">{{ 'public.footer.privacy' | transloco }}</a>
+          <a href="/terms">{{ 'public.footer.terms' | transloco }}</a>
+          <a href="/cookies">{{ 'public.footer.cookies' | transloco }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

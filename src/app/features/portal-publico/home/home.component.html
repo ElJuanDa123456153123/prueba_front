@@ -1,0 +1,179 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">{{ 'public.home.heroTitle' | transloco }}</h1>
+      <p class="hero-subtitle">{{ 'public.home.heroSubtitle' | transloco }}</p>
+      <div class="hero-actions">
+        <button mat-raised-button (click)="navigateToProperties()" class="btn-primary">
+          <lucide-icon [img]="Search"></lucide-icon>
+          {{ 'public.home.searchBtn' | transloco }}
+        </button>
+        <button mat-stroked-button (click)="navigateToAbout()" class="btn-secondary">
+          <lucide-icon [img]="ArrowRight"></lucide-icon>
+          {{ 'public.home.learnMoreBtn' | transloco }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-title">{{ 'public.home.featuresTitle' | transloco }}</h2>
+      <p class="section-subtitle">{{ 'public.home.featuresSubtitle' | transloco }}</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <lucide-icon [img]="CheckCircle"></lucide-icon>
+          </div>
+          <h3 class="feature-title">{{ 'public.home.f1Title' | transloco }}</h3>
+          <p class="feature-description">{{ 'public.home.f1Desc' | transloco }}</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <lucide-icon [img]="Star"></lucide-icon>
+          </div>
+          <h3 class="feature-title">{{ 'public.home.f2Title' | transloco }}</h3>
+          <p class="feature-description">{{ 'public.home.f2Desc' | transloco }}</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <lucide-icon [img]="Home"></lucide-icon>
+          </div>
+          <h3 class="feature-title">{{ 'public.home.f3Title' | transloco }}</h3>
+          <p class="feature-description">{{ 'public.home.f3Desc' | transloco }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties Section -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">{{ 'public.home.featuredTitle' | transloco }}</h2>
+        <p class="section-subtitle">{{ 'public.home.featuredSubtitle' | transloco }}</p>
+      </div>
+
+      <!-- Loading skeleton -->
+      <div *ngIf="isLoadingProperties" class="properties-grid">
+        <div class="property-skeleton" *ngFor="let i of [1, 2, 3]">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line long"></div>
+            <div class="skeleton-line medium"></div>
+            <div class="skeleton-line short"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Properties Grid -->
+      <div *ngIf="!isLoadingProperties && featuredProperties.length > 0" class="properties-grid">
+        <div
+          class="property-card"
+          *ngFor="let property of featuredProperties"
+          (click)="viewProperty(property.id)"
+        >
+          <!-- Image -->
+          <div class="property-img-wrapper">
+            <img
+              [src]="getPropertyImageUrl(property) || 'assets/placeholder.jpg'"
+              [alt]="property.title"
+              class="property-img"
+              (error)="$any($event.target).src = 'assets/placeholder.jpg'"
+            />
+            <span class="badge-status">{{ 'public.home.available' | transloco }}</span>
+            <div class="price-badge" *ngIf="property.monthly_rent">
+              {{ property.currency || 'USD' }} {{ property.monthly_rent | number: '1.0-0' }}/{{
+                'common.month' | transloco
+              }}
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="property-content">
+            <h3 class="property-name">{{ property.title }}</h3>
+
+            <div class="property-location">
+              <lucide-icon [img]="MapPin" class="loc-icon"></lucide-icon>
+              <span>{{ getPropertyAddress(property) }}</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="property-stats">
+              <div class="stat" *ngIf="property.square_meters">
+                <lucide-icon [img]="Maximize" class="stat-icon"></lucide-icon>
+                <span>{{ property.square_meters }}m²</span>
+              </div>
+              <div class="stat" *ngIf="property.bedrooms">
+                <lucide-icon [img]="BedDouble" class="stat-icon"></lucide-icon>
+                <span>{{ property.bedrooms }} {{ 'public.properties.bedrooms' | transloco }}</span>
+              </div>
+              <div class="stat" *ngIf="property.bathrooms">
+                <lucide-icon [img]="Bath" class="stat-icon"></lucide-icon>
+                <span
+                  >{{ property.bathrooms }} {{ 'public.properties.bathrooms' | transloco }}</span
+                >
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="property-tags">
+              <span class="tag" *ngIf="property.property_type">{{
+                property.property_type.name
+              }}</span>
+              <span class="tag tag-secondary" *ngIf="property.property_subtype">{{
+                property.property_subtype.name
+              }}</span>
+            </div>
+
+            <!-- CTA -->
+            <button
+              class="btn-details"
+              (click)="viewProperty(property.id); $event.stopPropagation()"
+            >
+              {{ 'public.home.viewDetails' | transloco }}
+              <lucide-icon [img]="ArrowRight" class="btn-icon"></lucide-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div *ngIf="!isLoadingProperties && featuredProperties.length === 0" class="no-properties">
+        <lucide-icon [img]="Home" class="no-props-icon"></lucide-icon>
+        <p>{{ 'public.home.noProperties' | transloco }}</p>
+      </div>
+
+      <!-- Ver más -->
+      <div class="view-all-wrapper" *ngIf="featuredProperties.length > 0">
+        <button
+          mat-stroked-button
+          color="primary"
+          (click)="navigateToProperties()"
+          class="btn-view-all"
+        >
+          {{ 'public.home.viewAll' | transloco }}
+          <lucide-icon [img]="ArrowRight"></lucide-icon>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="cta-title">{{ 'public.home.ctaTitle' | transloco }}</h2>
+      <p class="cta-subtitle">{{ 'public.home.ctaSubtitle' | transloco }}</p>
+      <button mat-raised-button (click)="navigateToProperties()" class="btn-cta">
+        {{ 'public.home.ctaBtn' | transloco }}
+        <lucide-icon [img]="ArrowRight"></lucide-icon>
+      </button>
+    </div>
+  </section>
+</div>
